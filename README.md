@@ -22,8 +22,8 @@ MS in Artificial Intelligence @ Northeastern University (Seattle) · Looking for
 
 - **Code decides, AI explains.** In VisaShield, trained models give the verdict and the LLM only explains it. In SignalSift, code checks every quote the LLM pulls against the transcript.
 - **People approve what matters.** Kharcha pays only inside limits you approved. In TAlly, no grade counts until the TA approves it. SignalSift hands every conclusion back to the founder.
-- **Private by default.** TAlly grades on the TA's own laptop. SignalSift swaps names and emails for pseudonyms in the browser before anything leaves it.
-- **Ship it and measure it.** Live demos people can try, and offline evaluation before I trust a model's numbers.
+- **Private by default.** TAlly grades on the TA's own laptop. SignalSift swaps names and emails for pseudonyms in the browser before anything leaves it. hybrid-rag-eval strips personal data before indexing and checks permissions before it ranks anything.
+- **Ship it and measure it.** Live demos people can try, and offline evaluation before I trust a model's numbers. In hybrid-rag-eval, a CI check blocks any change that makes search worse.
 
 ---
 
@@ -34,6 +34,7 @@ Each project starts with a real user and a real problem. Most have a live demo y
 | Project | What it does | Built with |
 |---|---|---|
 | 🩺 **[flake-doctor](https://github.com/ChiragPatankar/flake-doctor)** · [PyPI](https://pypi.org/project/flake-doctor/) <br> [![PyPI downloads](https://static.pepy.tech/badge/flake-doctor)](https://pepy.tech/project/flake-doctor) | Open-source developer tool that finds flaky pytest tests in your GitHub Actions history, shows what they cost, and helps prove the cause and the fix. Published on PyPI and the GitHub Marketplace. <sub>Built with [Chirag Patankar](https://github.com/ChiragPatankar)</sub> | Python · pytest · GitHub Actions |
+| 📚 **[hybrid-rag-eval](https://github.com/preksha2166/hybrid-rag-eval)** | Search-and-answer system for company documents that **proves its quality with numbers**. Combines keyword search and embeddings, reranks the results, and scores every change on 95 labeled questions; a CI check blocks changes that hurt quality, speed or permissions. Filters by who can see what **before** ranking, strips personal data, and serves an API and an MCP server for agents. Key finding: the same reranker hurt on a public benchmark but was the biggest win on company docs, so test on the customer's own data. <sub>Built for forward-deployed pilots: one config per customer, a debug UI and a customer-facing pilot report</sub> | Python · BM25 + embeddings · reranking · FastAPI · MCP |
 | 🔎 **[SignalSift](https://github.com/preksha2166/signalsift)** · [demo](https://signalsift.onrender.com) · [video](https://youtu.be/-vCXaGkDfvM) | Agent that turns founders' customer interviews into evidence you can check. Every quote is verified against the transcript, themes come with the quotes that **contradict** them, and the founder makes the final call. <sub>Built with [Chirag Patankar](https://github.com/ChiragPatankar) · started at HETIC AI Agents for Founders 2026</sub> | Python · FastAPI · gpt-oss (open-weight LLM) |
 | 💸 **[Kharcha](https://github.com/preksha2166/kharcha)** · [demo](https://kharcha-eka5.onrender.com) · [video](https://youtu.be/27xjjOc04qQ) | AI money copilot for international students. Reads your lease and fee notices, plans around when money from home lands, and pays through PayPal, but **only inside limits you approved**. Anything outside the limit is blocked. <sub>Built with [Chirag Patankar](https://github.com/ChiragPatankar) · started at the PayPal AI Hackathon 2026</sub> | Python · Gemini · PayPal APIs |
 | 🛡️ **[VisaShield](https://github.com/preksha2166/visashield)** · [demo](https://visashield.onrender.com) · [video](https://www.youtube.com/watch?v=wrhIIj5YOkQ) | Checks a suspicious call, text or job offer for scams that target international students (fake ICE/USCIS calls, fake OPT employers). Trained models give the verdict; the LLM only explains it. Works in the student's language and over email. <sub>Started at ForgeHacks 2026 (AI + Cybersecurity)</sub> | Python · DistilBERT · LLMs |
@@ -60,7 +61,7 @@ Each project starts with a real user and a real problem. Most have a live demo y
 
 - **Languages:** Python · TypeScript · JavaScript · Java · SQL
 - **AI / ML:** PyTorch · TensorFlow · scikit-learn
-- **LLM engineering:** LangChain · RAG (FAISS, vector DBs) · MCP · AI agents · Gemini · OpenAI · Claude · on-device AI (Gemini Nano)
+- **LLM engineering:** LangChain · RAG (FAISS, vector DBs, hybrid search, reranking) · retrieval evaluation · MCP · AI agents · Gemini · OpenAI · Claude · on-device AI (Gemini Nano)
 - **Web & backend:** FastAPI · React · Next.js · Node.js · Flask · Streamlit · Tailwind
 - **Data & deployment:** MySQL · Render · GitHub Actions
 
